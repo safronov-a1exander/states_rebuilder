@@ -9,7 +9,7 @@ part 'on_crud.dart';
 /// Injected state that is responsible for holding a list of items and
 /// send and resolve CREATE, READ, UPDATE and DELETE queries to a backend
 /// service.
-abstract class InjectedCRUD<T, P> implements Injected<List<T>> {
+mixin InjectedCRUD<T, P> implements Injected<List<T>> {
   _CRUDService<T, P>? _crud;
 
   List<T> get _state => getInjectedState(this);

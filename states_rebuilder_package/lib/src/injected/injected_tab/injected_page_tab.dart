@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/src/foundation/diagnostics.dart';
 import 'package:states_rebuilder/src/builders/on_reactive.dart';
 
 import '../../rm.dart';
@@ -24,7 +23,7 @@ class _RebuildTab {
   }
 }
 
-abstract class InjectedPageTab implements InjectedBaseState<int> {
+mixin InjectedPageTab implements InjectedBaseState<int> {
   ///Listen to the [InjectedPageTab] and rebuild when tab index is changed.
   late final rebuild = _RebuildTab(this);
   TabController? _tabController;
@@ -196,8 +195,8 @@ class InjectedTabImp extends InjectedBaseBaseImp<int> with InjectedPageTab {
   InjectedTabImp({
     int initialIndex = 0,
     required int length,
-    this.duration: kTabScrollDuration,
-    this.curve: Curves.ease,
+    this.duration= kTabScrollDuration,
+    this.curve= Curves.ease,
     this.viewportFraction = 1.0,
     this.keepPage = true,
   }) : super(creator: () => initialIndex) {

@@ -24,7 +24,7 @@ class _RebuildScrolling {
 }
 
 ///Injected a ScrollController
-abstract class InjectedScrolling implements InjectedBaseState<double> {
+mixin InjectedScrolling implements InjectedBaseState<double> {
   ///Listen to the [InjectedScrolling] and rebuild when scrolling data is changed.
   late final rebuild = _RebuildScrolling(this);
 
@@ -189,7 +189,7 @@ class InjectedScrollingImp extends InjectedBaseBaseImp<double>
           !position.outOfRange) {
         hasReachedMinExtent = false;
         hasReachedMaxExtent = true;
-        SchedulerBinding.instance!.addPostFrameCallback((timeStamp) {
+        SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
           if (_maxScrollExtent != position.maxScrollExtent) {
             _maxScrollExtent = position.maxScrollExtent;
             if (_controller == null) {

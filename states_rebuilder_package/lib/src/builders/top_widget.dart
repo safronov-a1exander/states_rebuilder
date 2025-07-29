@@ -183,7 +183,7 @@ class _TopAppWidgetState extends State<TopAppWidget> {
 
   Future<void> _startWaiting() async {
     List<Future> waiteFor = widget.ensureInitialization?.call() ?? [];
-    waiteFor.addAll(widget.waiteFor?.call() ?? []);
+    //waiteFor.addAll(widget.waiteFor?.call() ?? []);
     _hasWaiteFor = waiteFor.isNotEmpty ||
         widget.injectedI18N?.isWaiting == true ||
         widget.injectedAuth?.isWaiting == true;
@@ -260,12 +260,12 @@ class _TopWidgetWidgetsBindingObserverState extends _TopAppWidgetState
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance!.addObserver(this);
+    WidgetsBinding.instance.addObserver(this);
   }
 
   @override
   void dispose() {
-    WidgetsBinding.instance!.removeObserver(this);
+    WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
 

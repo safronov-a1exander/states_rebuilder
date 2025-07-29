@@ -47,7 +47,7 @@ class _RebuildForm {
 ///Inject a Form state.
 ///
 ///Used in conjunction with [On.form].
-abstract class InjectedForm implements InjectedBaseState<bool?> {
+mixin InjectedForm implements InjectedBaseState<bool?> {
   ///Listen to the [InjectedForm] and rebuild when it is notified.
   late final rebuild = _RebuildForm(this);
 

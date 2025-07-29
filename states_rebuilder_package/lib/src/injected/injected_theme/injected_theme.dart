@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../builders/on_reactive.dart';
 import '../../rm.dart';
 
-abstract class InjectedTheme<KEY> implements Injected<KEY> {
+mixin InjectedTheme<KEY> implements Injected<KEY> {
   @override
   KEY get state => getInjectedState(this);
 
@@ -114,7 +114,7 @@ class InjectedThemeImp<KEY> extends InjectedImp<KEY> with InjectedTheme<KEY> {
       //for the next frame.
       subscribeToRM(
         (_) {
-          WidgetsBinding.instance?.addPostFrameCallback(
+          WidgetsBinding.instance.addPostFrameCallback(
             (_) => onSetState.call(snapState),
           );
         },

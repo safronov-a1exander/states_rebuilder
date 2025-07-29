@@ -8,7 +8,7 @@ import '../../common/consts.dart';
 part 'i_auth.dart';
 part 'on_auth.dart';
 
-abstract class InjectedAuth<T, P> implements Injected<T> {
+mixin InjectedAuth<T, P> implements Injected<T> {
   IAuth<T, P>? _repo;
 
   T get _state => getInjectedState(this);

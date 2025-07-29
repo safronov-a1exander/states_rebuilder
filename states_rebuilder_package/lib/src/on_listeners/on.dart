@@ -231,6 +231,8 @@ class On<T> implements OnWidget {
     if (_hasOnError) {
       return _onError!.call(snapState.error, () {});
     }
+
+    return null;
   }
 
   static OnAuth<T> auth<T>({

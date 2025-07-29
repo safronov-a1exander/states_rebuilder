@@ -605,7 +605,7 @@ MaterialApp(
   Future<T?> toCupertinoModalPopup<T>(
     Widget cupertinoModalPopup, {
     ImageFilter? filter,
-    bool? semanticsDismissible,
+    bool semanticsDismissible = false,
   }) {
     return showCupertinoModalPopup<T>(
       context: navigatorState.context,

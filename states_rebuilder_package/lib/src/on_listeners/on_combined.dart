@@ -211,6 +211,7 @@ class OnCombined<T, R> {
     if (_hasOnError) {
       return _onError!.call(state, snapState.error, () {});
     }
+    return null;
   }
 }
 

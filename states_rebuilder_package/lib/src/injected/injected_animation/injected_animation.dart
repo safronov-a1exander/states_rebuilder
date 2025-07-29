@@ -35,7 +35,7 @@ class _RebuildAnimation {
 }
 
 ///Inject an animation
-abstract class InjectedAnimation implements InjectedBaseState<double> {
+mixin InjectedAnimation implements InjectedBaseState<double> {
   ///Listen to the [InjectedAnimation] and rebuild when animation ticks.
   ///
   ///See [_RebuildAnimation.onAnimation]
@@ -241,7 +241,7 @@ class InjectedAnimationImp extends InjectedBaseBaseImp<double>
         }
         endAnimationListener?.call();
         repeatCount = null;
-        WidgetsBinding.instance!.scheduleFrameCallback((_) {
+        WidgetsBinding.instance.scheduleFrameCallback((_) {
           notify(); //TODO Check me. Used to trigger a rebuild after animation ends
         });
       } else {

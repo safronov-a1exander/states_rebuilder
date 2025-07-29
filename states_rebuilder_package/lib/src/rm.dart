@@ -4,9 +4,8 @@ import 'dart:ui';
 
 import 'package:collection/collection.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
+import 'package:states_rebuilder/src/navigate/route_settings_copywith.dart';
 import 'builders/on_reactive.dart';
 
 import 'common/consts.dart';

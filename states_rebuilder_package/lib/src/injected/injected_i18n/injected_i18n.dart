@@ -1,12 +1,11 @@
 import 'dart:async';
-import 'dart:ui';
 
 import 'package:flutter/widgets.dart';
 import '../../rm.dart';
 
 import 'package:collection/collection.dart';
 
-abstract class InjectedI18N<I18N> implements Injected<I18N> {
+mixin InjectedI18N<I18N> implements Injected<I18N> {
   ///Get lists of supported locales
   List<Locale> get supportedLocales;
 
@@ -117,7 +116,7 @@ class InjectedI18NImp<I18N> extends InjectedImp<I18N> with InjectedI18N<I18N> {
       //for the next frame.
       subscribeToRM(
         (_) {
-          WidgetsBinding.instance?.addPostFrameCallback(
+          WidgetsBinding.instance.addPostFrameCallback(
             (_) => onSetState.call(snapState),
           );
         },
@@ -191,7 +190,7 @@ class InjectedI18NImp<I18N> extends InjectedImp<I18N> with InjectedI18N<I18N> {
   }
 
   Locale _getSystemLocale() {
-    return WidgetsBinding.instance!.platformDispatcher.locale;
+    return WidgetsBinding.instance.platformDispatcher.locale;
   }
 
   @override

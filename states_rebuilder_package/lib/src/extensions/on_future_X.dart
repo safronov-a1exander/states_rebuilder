@@ -81,7 +81,7 @@ extension OnFutureX<F> on OnFuture<F> {
         } else {
           // bool _isAlreadyNotified = false;
           inj = InjectedImp<T>(
-            creator: () => injected!.stateAsync,
+            creator: () => injected.stateAsync,
             // //depends is add only to prevent injected from disposing while
             // //this new Inject is alive
             // dependsOn: DependsOn<T>(
